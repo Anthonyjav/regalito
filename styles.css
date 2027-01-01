@@ -63,14 +63,6 @@ h1 {
 .nota { position: absolute; left: 16px; right: 16px; bottom: 0; text-align: center; pointer-events: none; min-height: 1.6em; }
 .nota { font: 600 1.85rem/1.15 Caveat, cursive; color: #ffe3d3; text-shadow: 0 2px 12px #1b0f19; }
 .nota span { display: inline-block; }
-.sonido {
-  position: fixed; z-index: 1; top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 10px);
-  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #2a1323cc; color: #ffe3d3;
-}
-.sonido svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.sonido[aria-pressed="true"] .tachado { display: none; }
-.sonido[aria-pressed="false"] { color: #b98a98; }
-
 .aviso {
   position: fixed; z-index: 1; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); white-space: nowrap;
   font: 600 1.35rem/1 Caveat, cursive; color: #4a1029; background: #ffe0cc; border-radius: 999px; padding: 13px 24px;
@@ -132,7 +124,6 @@ h1 {
   .carta { font-size: 1.42rem; }
   .texto { padding: 84px 42px 66px; }
   .texto .tequiero { font-size: 1.36em; }
-  .sonido { position: absolute; }
   .firma { justify-content: center; gap: 10px; }
   .firma p { font-size: 1.28em; white-space: nowrap; }
   .firma svg { width: 54px; height: 54px; }

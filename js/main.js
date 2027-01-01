@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const portada = $("portada"), regalo = $("regalo"), sobre = $("sobre"), carta = $("carta"), nota = $("nota");
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Versos que aparecen y se van con la música, como en un video de letras.
+// Versos que aparecen y se van, como en un video de letras.
 const VERSOS = [
   "Llegaste sin avisar",
   "y todo se puso más bonito",
@@ -55,26 +55,10 @@ const cantar = async () => {
   }
 };
 
-// La música arranca con su toque: el iPhone no permite que suene antes.
-const musica = $("musica"), sonido = $("sonido");
-let quiereMusica = true;
-const sonar = () => {
-  sonido.setAttribute("aria-pressed", quiereMusica);
-  if (!quiereMusica || document.hidden) { musica.pause(); return; }
-  musica.play().catch((error) => {
-    if (error.name === "AbortError") return;
-    quiereMusica = false; sonido.setAttribute("aria-pressed", false);
-  });
-};
-sonido.addEventListener("click", () => { quiereMusica = !quiereMusica; sonar(); });
-document.addEventListener("visibilitychange", () => { if (abierto) sonar(); });
-
 let abierto = false;
 const abrirRegalo = () => {
   if (abierto) return;
   abierto = true;
-  sonido.hidden = false;
-  sonar();
   portada.classList.add("abriendo");
   caja?.abrir();
   setTimeout(mostrarRamo, quieto || !caja ? 0 : 1250);
