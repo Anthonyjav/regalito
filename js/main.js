@@ -80,7 +80,11 @@ const abrirRegalo = () => {
   setTimeout(mostrarRamo, quieto || !caja ? 0 : 1250);
 };
 $("abrir").addEventListener("click", abrirRegalo);
-$("caja").addEventListener("click", abrirRegalo);
+// Solo cuenta si toca la caja, no el resto de la portada.
+$("caja").addEventListener("click", (e) => {
+  const x = e.clientX / innerWidth, y = e.clientY / innerHeight, ancha = innerWidth > 820;
+  if (ancha ? x > 0.5 && x < 0.92 && y > 0.18 && y < 0.95 : x > 0.12 && x < 0.9 && y > 0.31 && y < 0.79) abrirRegalo();
+});
 
 function mostrarRamo() {
   regalo.hidden = false;
