@@ -39,10 +39,33 @@ const escribirNota = (texto, clase) => {
   if (!quieto) nota.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "ease-out" });
 };
 
+// Canción de fondo. Se carga en la portada para que empiece con el mismo toque que abre la caja.
+const CANCION = "gdx7gN1UyX0";
+let video = null, videoListo = false;
+window.onYouTubeIframeAPIReady = () => {
+  video = new YT.Player("video", {
+    videoId: CANCION, width: "100%", height: "100%",
+    playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: CANCION },
+    events: {
+      onReady: () => { videoListo = true; if (abierto) video.playVideo(); },
+      onStateChange: (e) => { 
+        if (e.data !== YT.PlayerState.PLAYING) return;
+        $("musica").classList.add("suena"); $("cancion").textContent = "Company, de Justin Bieber";
+      },
+      onError: () => { $("musica").hidden = true; },
+    },
+  });
+};
+const api = document.createElement("script");
+api.src = "https://www.youtube.com/iframe_api";
+api.onerror = () => { $("musica").hidden = true; };
+document.head.append(api);
+
 let abierto = false;
 const abrirRegalo = () => {
   if (abierto) return;
   abierto = true;
+  if (videoListo) video.playVideo();
   portada.classList.add("abriendo");
   caja?.abrir();
   setTimeout(mostrarRamo, quieto || !caja ? 0 : 1250);
@@ -51,7 +74,9 @@ $("abrir").addEventListener("click", abrirRegalo);
 $("caja").addEventListener("click", abrirRegalo);
 
 function mostrarRamo() {
-  regalo.hidden = false;
+  regalo.classList.remove("espera");
+  // Algunos iPhone exigen tocar el propio video para que suene.
+  setTimeout(() => { if (!$("musica").classList.contains("suena")) $("cancion").textContent = "Dale play y mira las flores"; }, 2500);
   portada.classList.add("fuera");
   setTimeout(() => { portada.hidden = true; caja?.parar(); }, 1000);
 
@@ -74,6 +99,17 @@ function mostrarRamo() {
     escribirNota("Tu navegador no pudo dibujar el ramo. Prueba abrir el enlace en Safari.", "frase");
   }
   setTimeout(() => sobre.classList.add("llego"), quieto ? 0 : 2600);
+
+  // En el teléfono el sobre queda más abajo: un aviso la lleva hasta él.
+  const aviso = $("aviso");
+  let visto = false;
+  const ojo = new IntersectionObserver((e) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    visto = true; ojo.disconnect(); aviso.classList.remove("visible");
+  }, { threshold: 0.35 });
+  ojo.observe($("correo"));
+  setTimeout(() => { if (!visto) aviso.classList.add("visible"); }, quieto ? 0 : 16000);
+  aviso.addEventListener("click", () => $("correo").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" }));
 }
 
 sobre.addEventListener("click", () => {

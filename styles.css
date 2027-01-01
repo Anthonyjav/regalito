@@ -57,12 +57,26 @@ h1 {
   padding: 20px clamp(20px, 4vw, 70px) 20px 0;
   background: radial-gradient(ellipse 46% 60% at 28% 45%, #5a2140 0, #331528 50%, var(--noche) 100%);
 }
+.regalo.espera { visibility: hidden; height: 100vh; height: 100svh; overflow: hidden; }
+.regalo { position: relative; }
+.musica { position: absolute; left: 22px; bottom: 22px; width: 220px; z-index: 1; text-align: center; }
+.pantalla { height: 200px; border-radius: 12px; overflow: hidden; background: #2a1323; box-shadow: 0 0 0 1px #f6c9b655, 0 10px 26px #0006; }
+.pantalla iframe { display: block; width: 100%; height: 100%; border: 0; }
+.musica p { font: 500 1.25rem/1.2 Caveat, cursive; color: #ffe3d3; margin-top: 8px; }
 .ramo { position: relative; height: calc(100vh - 40px); height: calc(100svh - 40px); min-height: 460px; }
 #ramo { display: block; width: 100%; height: calc(100% - 32px); cursor: grab; touch-action: pan-y; }
 #ramo:active { cursor: grabbing; }
 .nota { position: absolute; left: 16px; right: 16px; bottom: 0; text-align: center; pointer-events: none; min-height: 1.6em; }
 .nota.codigo { font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; color: #d8b1bd; }
 .nota.frase { font: 500 1.5rem/1.2 Caveat, cursive; color: #ffe3d3; }
+
+.aviso {
+  position: fixed; z-index: 1; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); white-space: nowrap;
+  font: 600 1.35rem/1 Caveat, cursive; color: #4a1029; background: #ffe0cc; border-radius: 999px; padding: 13px 24px;
+  box-shadow: 0 8px 24px #0008; opacity: 0; visibility: hidden; transform: translate(-50%, 20px);
+  transition: opacity .5s ease, transform .5s ease, visibility .5s;
+}
+.aviso.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* ---------- Sobre ---------- */
 .correo { display: grid; justify-items: center; align-items: center; }
@@ -110,7 +124,8 @@ h1 {
     display: block; padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 40px);
     background: radial-gradient(ellipse 100% 42svh at 50% 36svh, #5a2140 0, #331528 55%, var(--noche) 100%);
   }
-  .ramo { height: 72vh; height: 70svh; min-height: 400px; }
+  .ramo { height: 64vh; height: 62svh; min-height: 390px; }
+  .musica { position: static; width: min(80%, 330px); margin: 14px auto 0; }
   .correo { padding: 24px 12px 0; scroll-margin-top: -12px; }
   .sobre { width: min(80%, 330px); }
   .carta { font-size: 1.42rem; }

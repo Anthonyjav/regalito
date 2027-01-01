@@ -49,10 +49,16 @@
       </div>
     </section>
 
-    <section id="regalo" class="regalo" hidden>
+    <section id="regalo" class="regalo espera">
       <div class="ramo">
         <canvas id="ramo" role="img" aria-label="Un ramo de lirios, tulipanes y rosas envuelto en papel rosa, con un lazo, una tarjeta que dice Abril y dos mariposas"></canvas>
         <p id="nota" class="nota" aria-live="polite"></p>
+      </div>
+
+      <!-- Música: reproductor oficial de YouTube. Para cambiar la canción, edita CANCION en js/main.js -->
+      <div id="musica" class="musica">
+        <div class="pantalla"><div id="video"></div></div>
+        <p id="cancion">Company, de Justin Bieber</p>
       </div>
 
       <div id="correo" class="correo">
@@ -92,6 +98,7 @@
           </div>
         </article>
       </div>
+      <button id="aviso" class="aviso" type="button">Hay una carta para ti ↓</button>
     </section>
   </main>
   <script type="module" src="js/main.js"></script>
