@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para Abril</title>
+  <meta name="description" content="Tengo un regalo para ti.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10151c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+  <link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section id="portada" class="portada">
+      <canvas id="fuegos" aria-hidden="true"></canvas>
+      <div class="portada-texto">
+        <h1>Feliz Año Nuevo, Abril</h1>
+        <p>Tengo un regalo para ti</p>
+        <button id="abrir" type="button">Abrir mi regalo</button>
+      </div>
+    </section>
+
+    <section id="regalo" class="regalo" hidden>
+      <div class="ramo">
+        <canvas id="ramo" role="img" aria-label="Un ramo de lirios y tulipanes envuelto en papel rosa, con un lazo y una mariposa azul"></canvas>
+        <p id="codigo" class="codigo" aria-hidden="true"></p>
+      </div>
+
+      <!-- Aquí puedes cambiar el texto de la carta -->
+      <article id="carta" class="carta" tabindex="-1">
+        <h2>Abril:</h2>
+        <p>Hace muy poquito que nos conocemos y, aun así, ya me cuesta recordar cómo eran mis días antes de hablar contigo.</p>
+        <p>No sé en qué momento pasó. Eras alguien nuevo y, casi sin darme cuenta, te volviste una de las personas más especiales que tengo.</p>
+        <p>Te quiero mucho. Quizá suene pronto, pero con algunas personas el tiempo se mide distinto, y tú eres una de ellas.</p>
+        <p>Las flores se marchitan, así que te hice unas que no: lirios y tulipanes que van a estar aquí cada vez que quieras volver a verlos.</p>
+        <p>A este año que empieza solo le pido seguir conociéndote y que sigamos así, sin prisa, sumando días bonitos.</p>
+        <p>Gracias por llegar a mi vida.</p>
+        <p class="firma">Con todo mi cariño <span aria-hidden="true">♥</span></p>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
