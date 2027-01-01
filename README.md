@@ -3,8 +3,9 @@
 Página estática (HTML, CSS y JavaScript, sin dependencias ni compilación).
 
 - Texto de la carta: `index.html`
-- Ramo 3D generado por código (WebGL): `js/ramo.js`
-- Fuegos artificiales de la portada: `js/fuegos.js`
+- Motor 3D en WebGL: `js/motor.js`; ramo: `js/ramo.js`; caja de la portada: `js/caja.js`
+- Papel antiguo de la carta: `js/pergamino.js`
+- Frases al tocar las flores: `js/main.js`
 
 Para verla en tu computadora: `npx serve .`
 

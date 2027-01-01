@@ -6,40 +6,92 @@
   <title>Para Abril</title>
   <meta name="description" content="Tengo un regalo para ti.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#10151c">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
-  <link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#1b0f19">
+  <meta name="format-detection" content="telephone=no, date=no, address=no">
+  <!-- Vista previa al mandar el enlace por mensaje -->
+  <meta property="og:title" content="Para Abril">
+  <meta property="og:description" content="Tengo un regalo para ti.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://regalito-phi.vercel.app/">
+  <meta property="og:image" content="https://regalito-phi.vercel.app/img/vista.jpg">
+  <link rel="apple-touch-icon" href="img/icono.png">
+  <link rel="icon" href="img/icono.png">
+  <link rel="preload" href="fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="cera" cx=".36" cy=".3" r=".8">
+        <stop offset="0" stop-color="#e2516f"/><stop offset=".5" stop-color="#ab1f42"/><stop offset="1" stop-color="#6d0f2a"/>
+      </radialGradient>
+      <symbol id="sello" viewBox="0 0 100 100">
+        <path fill="url(#cera)" d="M50 3c9-2 15 4 23 7s14 7 17 16 7 14 7 24-5 15-7 24-9 13-17 16-14 8-24 7-16-3-24-7-13-9-16-17-7-14-6-24 4-15 7-23 8-13 16-16 15-5 24-7z"/>
+        <circle cx="50" cy="50" r="33" fill="#9d1a3b" stroke="#5f0c24" stroke-width="2"/>
+        <circle cx="50" cy="51.5" r="33" fill="none" stroke="#f08aa0" stroke-opacity=".5" stroke-width="1.2"/>
+        <text x="48" y="68" text-anchor="middle" font-family="Pinyon, cursive" font-size="54" fill="#5f0c24">A</text>
+        <text x="47" y="66.5" text-anchor="middle" font-family="Pinyon, cursive" font-size="54" fill="#f2a0b2">A</text>
+      </symbol>
+    </defs>
+  </svg>
+
   <main>
     <section id="portada" class="portada">
-      <canvas id="fuegos" aria-hidden="true"></canvas>
-      <div class="portada-texto">
-        <h1>Feliz Año Nuevo, Abril</h1>
+      <canvas id="caja" aria-hidden="true"></canvas>
+      <div class="saludo">
+        <h1>Abril</h1>
         <p>Tengo un regalo para ti</p>
-        <button id="abrir" type="button">Abrir mi regalo</button>
+      </div>
+      <div class="abrir">
+        <button id="abrir" class="boton" type="button">Abrir mi regalo</button>
+        <p>Y de paso, feliz año nuevo</p>
       </div>
     </section>
 
     <section id="regalo" class="regalo" hidden>
       <div class="ramo">
-        <canvas id="ramo" role="img" aria-label="Un ramo de lirios y tulipanes envuelto en papel rosa, con un lazo y una mariposa azul"></canvas>
-        <p id="codigo" class="codigo" aria-hidden="true"></p>
+        <canvas id="ramo" role="img" aria-label="Un ramo de lirios, tulipanes y rosas envuelto en papel rosa, con un lazo, una tarjeta que dice Abril y dos mariposas"></canvas>
+        <p id="nota" class="nota" aria-live="polite"></p>
       </div>
 
-      <!-- Aquí puedes cambiar el texto de la carta -->
-      <article id="carta" class="carta" tabindex="-1">
-        <h2>Abril:</h2>
-        <p>Hace muy poquito que nos conocemos y, aun así, ya me cuesta recordar cómo eran mis días antes de hablar contigo.</p>
-        <p>No sé en qué momento pasó. Eras alguien nuevo y, casi sin darme cuenta, te volviste una de las personas más especiales que tengo.</p>
-        <p>Te quiero mucho. Quizá suene pronto, pero con algunas personas el tiempo se mide distinto, y tú eres una de ellas.</p>
-        <p>Las flores se marchitan, así que te hice unas que no: lirios y tulipanes que van a estar aquí cada vez que quieras volver a verlos.</p>
-        <p>A este año que empieza solo le pido seguir conociéndote y que sigamos así, sin prisa, sumando días bonitos.</p>
-        <p>Gracias por llegar a mi vida.</p>
-        <p class="firma">Con todo mi cariño <span aria-hidden="true">♥</span></p>
-      </article>
+      <div id="correo" class="correo">
+        <button id="sobre" class="sobre" type="button" aria-label="Abrir la carta para Abril">
+          <span class="sobre-cuerpo">
+            <span class="sobre-dentro"></span>
+            <span class="sobre-hoja"></span>
+            <svg class="sobre-frente" viewBox="0 0 360 236" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 180 128 360 0V226q0 10-10 10H10q-10 0-10-10z" fill="#ecd3b4"/>
+              <path d="M0 232 150 118q30-20 60 0l150 114q-3 4-10 4H10q-7 0-10-4z" fill="#f5e2c8" stroke="#c9a274" stroke-width="1"/>
+            </svg>
+            <svg class="sobre-solapa" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0H360L200 140q-20 14-40 0z" fill="#f8e8d0" stroke="#c9a274" stroke-width="1"/>
+              <path d="M26 6H334L194 128q-14 10-28 0z" fill="none" stroke="#cf8b98" stroke-width="1.2"/>
+            </svg>
+            <span class="sobre-nombre">Para Abril</span>
+            <svg class="sello" aria-hidden="true"><use href="#sello"/></svg>
+          </span>
+          <span class="sobre-pista">Toca el sello para abrir la carta</span>
+        </button>
+
+        <article id="carta" class="carta" tabindex="-1" hidden>
+          <canvas id="pergamino" aria-hidden="true"></canvas>
+          <!-- Aquí puedes cambiar el texto de la carta -->
+          <div id="texto" class="texto">
+            <h2>Abril:</h2>
+            <p>Hace muy poquito que nos conocemos y, aun así, ya me cuesta recordar cómo eran mis días antes de hablar contigo.</p>
+            <p>No sé en qué momento pasó. Eras alguien nuevo y, casi sin darme cuenta, te volviste una de las personas más especiales que tengo.</p>
+            <p>Te quiero mucho. Quizá suene pronto, pero con algunas personas el tiempo se mide distinto, y tú eres una de ellas.</p>
+            <p>Las flores se marchitan, así que te hice unas que no: lirios y tulipanes que van a estar aquí cada vez que quieras volver a verlos.</p>
+            <p>A este año que empieza solo le pido seguir conociéndote y que sigamos así, sin prisa, sumando días bonitos.</p>
+            <p>Gracias por llegar a mi vida.</p>
+            <div class="firma">
+              <svg aria-hidden="true"><use href="#sello"/></svg>
+              <p>Con todo mi cariño</p>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
   <script type="module" src="js/main.js"></script>
