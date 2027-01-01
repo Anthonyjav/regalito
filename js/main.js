@@ -6,18 +6,16 @@ const $ = (id) => document.getElementById(id);
 const portada = $("portada"), regalo = $("regalo"), sobre = $("sobre"), carta = $("carta"), nota = $("nota");
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Lo que se va "escribiendo" mientras crece el ramo: [segundo, texto]
-const LINEAS = [
-  [0, "const ramo = new Ramo({ para: \"Abril\" })"],
-  [1.6, "ramo.hojas(46)"],
-  [2.8, "ramo.abrir(tulipanes, lirios)"],
-  [5.2, "ramo.agregar(eucalipto, rosas)"],
-  [7.6, "ramo.salpicar(florecitas)"],
-  [9.6, "ramo.envolver(papel)"],
-  [12.1, "ramo.atar(lazo)"],
-  [13.6, "ramo.firmar(\"Abril\")"],
-  [15, "ramo.visitar(mariposas)"],
-  [17.4, ""],
+// Versos que aparecen y se van con la música, como en un video de letras.
+const VERSOS = [
+  "Llegaste sin avisar",
+  "y todo se puso más bonito",
+  "Cada flor de este ramo",
+  "guarda algo que me gusta de ti",
+  "Tu manera de ser",
+  "la calma que me das",
+  "las ganas de seguir conociéndote",
+  "Este ramo es tuyo, Abril",
 ];
 // Lo que aparece cada vez que toca el ramo.
 const FRASES = [
@@ -33,39 +31,50 @@ try { caja = crearCaja($("caja"), { quieto }); } catch (error) { console.error(e
 document.fonts.load("150px Pinyon", "Abril");
 setTimeout(prepararRamo, 900);
 
-const escribirNota = (texto, clase) => {
-  nota.className = "nota " + clase;
-  nota.textContent = texto;
-  if (!quieto) nota.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "ease-out" });
+// Muestra un texto palabra por palabra y lo desvanece al terminar.
+let turno = 0;
+const decir = async (texto, dura) => {
+  const mio = ++turno;
+  const palabras = texto.split(" ").map((p) => Object.assign(document.createElement("span"), { textContent: p }));
+  nota.replaceChildren(...palabras.flatMap((p) => [p, " "]));
+  if (!quieto) palabras.forEach((p, i) => p.animate(
+    [{ opacity: 0, transform: "translateY(12px) scale(.94)" }, { opacity: 1, transform: "none" }],
+    { duration: 420, delay: i * 130, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+  await new Promise((r) => setTimeout(r, dura - 350));
+  if (mio !== turno) return false;
+  if (!quieto) nota.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 350, easing: "ease-in" });
+  await new Promise((r) => setTimeout(r, 330));
+  if (mio !== turno) return false;
+  nota.replaceChildren();
+  return true;
+};
+const cantar = async () => {
+  for (;;) {
+    for (const verso of VERSOS) if (!(await decir(verso, 2200))) return;
+    if (!(await decir("Toca las flores o gíralas con el dedo", 5000))) return;
+  }
 };
 
-// Canción de fondo. Se carga en la portada para que empiece con el mismo toque que abre la caja.
-const CANCION = "gdx7gN1UyX0";
-let video = null, videoListo = false;
-window.onYouTubeIframeAPIReady = () => {
-  video = new YT.Player("video", {
-    videoId: CANCION, width: "100%", height: "100%",
-    playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: CANCION },
-    events: {
-      onReady: () => { videoListo = true; if (abierto) video.playVideo(); },
-      onStateChange: (e) => { 
-        if (e.data !== YT.PlayerState.PLAYING) return;
-        $("musica").classList.add("suena"); $("cancion").textContent = "Company, de Justin Bieber";
-      },
-      onError: () => { $("musica").hidden = true; },
-    },
+// La música arranca con su toque: el iPhone no permite que suene antes.
+const musica = $("musica"), sonido = $("sonido");
+let quiereMusica = true;
+const sonar = () => {
+  sonido.setAttribute("aria-pressed", quiereMusica);
+  if (!quiereMusica || document.hidden) { musica.pause(); return; }
+  musica.play().catch((error) => {
+    if (error.name === "AbortError") return;
+    quiereMusica = false; sonido.setAttribute("aria-pressed", false);
   });
 };
-const api = document.createElement("script");
-api.src = "https://www.youtube.com/iframe_api";
-api.onerror = () => { $("musica").hidden = true; };
-document.head.append(api);
+sonido.addEventListener("click", () => { quiereMusica = !quiereMusica; sonar(); });
+document.addEventListener("visibilitychange", () => { if (abierto) sonar(); });
 
 let abierto = false;
 const abrirRegalo = () => {
   if (abierto) return;
   abierto = true;
-  if (videoListo) video.playVideo();
+  sonido.hidden = false;
+  sonar();
   portada.classList.add("abriendo");
   caja?.abrir();
   setTimeout(mostrarRamo, quieto || !caja ? 0 : 1250);
@@ -74,29 +83,20 @@ $("abrir").addEventListener("click", abrirRegalo);
 $("caja").addEventListener("click", abrirRegalo);
 
 function mostrarRamo() {
-  regalo.classList.remove("espera");
-  // Algunos iPhone exigen tocar el propio video para que suene.
-  setTimeout(() => { if (!$("musica").classList.contains("suena")) $("cancion").textContent = "Dale play y mira las flores"; }, 2500);
+  regalo.hidden = false;
   portada.classList.add("fuera");
   setTimeout(() => { portada.hidden = true; caja?.parar(); }, 1000);
 
-  let linea = -1, frase = 0, tocado = false;
-  const alAvanzar = (t) => {
-    let i = linea;
-    while (i + 1 < LINEAS.length && t >= LINEAS[i + 1][0]) i++;
-    if (i === linea) return;
-    linea = i;
-    if (tocado) return;
-    if (LINEAS[i][1]) escribirNota(LINEAS[i][1], "codigo");
-    else escribirNota("Toca las flores o gíralas con el dedo", "frase");
-  };
-  const alTocar = () => { tocado = true; escribirNota(FRASES[frase++ % FRASES.length], "frase"); };
+  let frase = 0;
+  const alTocar = async () => { if (await decir(FRASES[frase++ % FRASES.length], 3200)) cantar(); };
+  cantar();
 
   try {
-    crearRamo($("ramo"), { alAvanzar, alTocar, quieto });
+    crearRamo($("ramo"), { alTocar, quieto });
   } catch (error) {
     console.error(error);
-    escribirNota("Tu navegador no pudo dibujar el ramo. Prueba abrir el enlace en Safari.", "frase");
+    turno++;
+    nota.textContent = "Tu navegador no pudo dibujar el ramo. Prueba abrir el enlace en Safari.";
   }
   setTimeout(() => sobre.classList.add("llego"), quieto ? 0 : 2600);
 

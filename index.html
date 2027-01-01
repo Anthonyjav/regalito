@@ -45,20 +45,14 @@
       </div>
       <div class="abrir">
         <button id="abrir" class="boton" type="button">Abrir mi regalo</button>
-        <p>Y de paso, feliz año nuevo</p>
+        <p>Para que tu año empiece bonito</p>
       </div>
     </section>
 
-    <section id="regalo" class="regalo espera">
+    <section id="regalo" class="regalo" hidden>
       <div class="ramo">
         <canvas id="ramo" role="img" aria-label="Un ramo de lirios, tulipanes y rosas envuelto en papel rosa, con un lazo, una tarjeta que dice Abril y dos mariposas"></canvas>
-        <p id="nota" class="nota" aria-live="polite"></p>
-      </div>
-
-      <!-- Música: reproductor oficial de YouTube. Para cambiar la canción, edita CANCION en js/main.js -->
-      <div id="musica" class="musica">
-        <div class="pantalla"><div id="video"></div></div>
-        <p id="cancion">Company, de Justin Bieber</p>
+        <p id="nota" class="nota"></p>
       </div>
 
       <div id="correo" class="correo">
@@ -87,10 +81,11 @@
             <h2>Abril:</h2>
             <p>Hace muy poquito que nos conocemos y, aun así, ya me cuesta recordar cómo eran mis días antes de hablar contigo.</p>
             <p>No sé en qué momento pasó. Eras alguien nuevo y, casi sin darme cuenta, te volviste una de las personas más especiales que tengo.</p>
-            <p>Te quiero mucho. Quizá suene pronto, pero con algunas personas el tiempo se mide distinto, y tú eres una de ellas.</p>
+            <p>Sé que es pronto, pero con algunas personas los días se miden distinto, y tú eres una de ellas.</p>
             <p>Las flores se marchitan, así que te hice unas que no: lirios y tulipanes que van a estar aquí cada vez que quieras volver a verlos.</p>
             <p>A este año que empieza solo le pido seguir conociéndote y que sigamos así, sin prisa, sumando días bonitos.</p>
             <p>Gracias por llegar a mi vida.</p>
+            <p class="tequiero">Te quiero mucho, Abril</p>
             <div class="firma">
               <svg aria-hidden="true"><use href="#sello"/></svg>
               <p>Con todo mi cariño</p>
@@ -101,6 +96,11 @@
       <button id="aviso" class="aviso" type="button">Hay una carta para ti ↓</button>
     </section>
   </main>
+  <!-- Música de fondo. Canon de Pachelbel (dominio público), versión de cajita musical -->
+  <audio id="musica" src="audio/canon.mp3" preload="auto" loop></audio>
+  <button id="sonido" class="sonido" type="button" aria-label="Música" aria-pressed="true" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.4" cy="18" r="2.600"/><circle cx="16.4" cy="16" r="2.600"/><path class="tachado" d="M3 3l18 18"/></svg>
+  </button>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -216,7 +216,7 @@ function tarjeta() {
 const POSADAS = [[-1.0, 3.32, 0.95, 0.45], [0.92, 3.24, 0.95, -0.5], [0.05, 3.72, 0.35, 0.15]];
 const FINAL = 17.5;
 
-export function crearRamo(canvas, { alAvanzar = () => {}, alTocar = () => {}, quieto = false } = {}) {
+export function crearRamo(canvas, { alTocar = () => {}, quieto = false } = {}) {
   const motor = crearMotor(canvas, prepararRamo(), { ancho: 2.12, alto: 2.72, centro: 1.42, inclina: 0.2, etiqueta: tarjeta() });
   let t = quieto ? FINAL : 0, pulso = 0, giroMano = 0, impulso = 0, dedo = null;
 
@@ -234,7 +234,7 @@ export function crearRamo(canvas, { alAvanzar = () => {}, alTocar = () => {}, qu
     if (dedo && t > 4 && e.timeStamp - dedo.cuando < 400 && Math.hypot(e.clientX - dedo.x0, e.clientY - dedo.y0) < 9) {
       const r = canvas.getBoundingClientRect();
       motor.estallar(t, motor.punto(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), 1.25);
-      pulso = 1; alTocar(t);
+      pulso = 1; alTocar();
     }
     dedo = null;
   });
@@ -262,6 +262,5 @@ export function crearRamo(canvas, { alAvanzar = () => {}, alTocar = () => {}, qu
     pulso *= Math.exp(-dt * 2.6);
     if (!dedo) { giroMano += impulso; impulso *= 0.94; }
     motor.dibujar(t, { giro: giroMano + (quieto ? 0 : 0.3 * Math.sin(t * 0.33)), pulso }, [{ grupo: "ramo" }, ...volando(t - 14), { grupo: "aire" }]);
-    alAvanzar(t);
   });
 }
